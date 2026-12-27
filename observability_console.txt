@@ -1,0 +1,43 @@
+{
+  "nodes_total": 132,
+  "sessions": 15,
+  "per_agent": {
+    "supervisor": {
+      "nodes": 45,
+      "tool_calls": 0,
+      "tool_duration_ms": 0.0,
+      "blocked": 0,
+      "errors": 0
+    },
+    "booking": {
+      "nodes": 54,
+      "tool_calls": 7,
+      "tool_duration_ms": 13487.91,
+      "blocked": 0,
+      "errors": 0
+    },
+    "budget": {
+      "nodes": 6,
+      "tool_calls": 1,
+      "tool_duration_ms": 1693.9,
+      "blocked": 0,
+      "errors": 0
+    },
+    "researcher": {
+      "nodes": 10,
+      "tool_calls": 1,
+      "tool_duration_ms": 84.28,
+      "blocked": 0,
+      "errors": 0
+    },
+    "planner": {
+      "nodes": 17,
+      "tool_calls": 5,
+      "tool_duration_ms": 15.469999999999999,
+      "blocked": 0,
+      "errors": 0
+    }
+  },
+  "note": "Node durations overlap for nested graphs; tool duration is not end-to-end latency.",
+  "langsmith_trace_url": null
+}

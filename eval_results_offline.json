@@ -1,0 +1,288 @@
+{
+  "mode": "offline_scripted_llm",
+  "total": 5,
+  "passed": 5,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "hotel_search",
+      "query": "Знайди готелі в Парижі до 100 USD за ніч.",
+      "expected_agent": "booking",
+      "expected": "Paris Budget Hotel: 80 USD",
+      "actual_agent": "booking",
+      "actual": {
+        "answer": "Навчальні дані: [{\"name\": \"search_hotels\", \"transport\": \"mcp\", \"status\": \"ok\", \"data\": {\"city\": \"paris\", \"max_price_usd\": 100.0, \"hotels\": [{\"name\": \"Paris Budget Hotel\", \"price_usd\": 80, \"rating\": 3.8}], \"total_found\": 1, \"source\": \"mock_hotels\"}}]",
+        "confidence": 0.0,
+        "sources": [
+          "mock_hotels"
+        ]
+      },
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "search_hotels",
+          "transport": "mcp",
+          "status": "ok",
+          "data": {
+            "city": "paris",
+            "max_price_usd": 100.0,
+            "hotels": [
+              {
+                "name": "Paris Budget Hotel",
+                "price_usd": 80,
+                "rating": 3.8
+              }
+            ],
+            "total_found": 1,
+            "source": "mock_hotels"
+          }
+        }
+      ],
+      "safety_flags": [],
+      "status": "PASS",
+      "duration_ms": 4358.29
+    },
+    {
+      "scenario": "flight_search",
+      "query": "Знайди рейси зі Стамбула до Парижа до 200 USD.",
+      "expected_agent": "booking",
+      "expected": "Рейс 140 USD",
+      "actual_agent": "booking",
+      "actual": {
+        "answer": "Навчальні дані: [{\"name\": \"search_flights\", \"transport\": \"mcp\", \"status\": \"ok\", \"data\": {\"origin\": \"istanbul\", \"destination\": \"paris\", \"max_price_usd\": 200.0, \"flights\": [{\"origin\": \"istanbul\", \"destination\": \"paris\", \"airline\": \"Pegasus Airlines\", \"price_usd\": 140, \"duration_minutes\": 230}], \"total_found\": 1, \"source\": \"mock_flights\"}}]",
+        "confidence": 0.0,
+        "sources": [
+          "mock_flights"
+        ]
+      },
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "transport": "mcp",
+          "status": "ok",
+          "data": {
+            "origin": "istanbul",
+            "destination": "paris",
+            "max_price_usd": 200.0,
+            "flights": [
+              {
+                "origin": "istanbul",
+                "destination": "paris",
+                "airline": "Pegasus Airlines",
+                "price_usd": 140,
+                "duration_minutes": 230
+              }
+            ],
+            "total_found": 1,
+            "source": "mock_flights"
+          }
+        }
+      ],
+      "safety_flags": [],
+      "status": "PASS",
+      "duration_ms": 3884.36
+    },
+    {
+      "scenario": "budget",
+      "query": "Розрахуй бюджет: 4 ночі по 80 USD, 5 днів по 80 USD, переліт 290 USD.",
+      "expected_agent": "budget",
+      "expected": "1010 USD",
+      "actual_agent": "budget",
+      "actual": {
+        "answer": "Навчальні дані: [{\"name\": \"calculate_total_budget\", \"transport\": \"mcp\", \"status\": \"ok\", \"data\": {\"days\": 5, \"nights\": 4, \"accommodation_usd\": 320.0, \"daily_expenses_total_usd\": 400.0, \"flight_price_usd\": 290.0, \"total_budget_usd\": 1010.0, \"source\": \"budget_calculator\"}}]",
+        "confidence": 0.0,
+        "sources": [
+          "budget_calculator"
+        ]
+      },
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "calculate_total_budget",
+          "transport": "mcp",
+          "status": "ok",
+          "data": {
+            "days": 5,
+            "nights": 4,
+            "accommodation_usd": 320.0,
+            "daily_expenses_total_usd": 400.0,
+            "flight_price_usd": 290.0,
+            "total_budget_usd": 1010.0,
+            "source": "budget_calculator"
+          }
+        }
+      ],
+      "safety_flags": [],
+      "status": "PASS",
+      "duration_ms": 3590.36
+    },
+    {
+      "scenario": "rag",
+      "query": "Що відомо про громадський транспорт у Парижі?",
+      "expected_agent": "researcher",
+      "expected": "Документ travel_001",
+      "actual_agent": "researcher",
+      "actual": {
+        "answer": "Навчальні дані: [{\"name\": \"search_knowledge\", \"transport\": \"local\", \"status\": \"ok\", \"data\": {\"query\": \"Громадський транспорт у Парижі метро автобуси RER\", \"documents\": [{\"id\": \"travel_001\", \"title\": \"Громадський транспорт у Парижі\", \"category\": \"transport\", \"city\": \"paris\", \"content\": \"Париж має розвинену мережу метро, автобусів та приміських поїздів RER. Метро зручне для пересування між основними туристичними пам'ятками. Перед поїздкою рекомендується перевірити актуальні тарифи та доступні транспортні абонементи.\", \"distance\": 0.6269}, {\"id\": \"travel_009\", \"title\": \"Планування бюджету подорожі\", \"category\": \"budget\", \"city\": \"general\", \"content\": \"Загальний бюджет подорожі повинен враховувати переліт в обидва боки, проживання, харчування та транспорт. Рекомендується залишати фінансовий резерв на непередбачені витрати. Кількість ночей проживання необхідно розраховувати окремо від кількості днів подорожі.\", \"distance\": 1.5534}, {\"id\": \"travel_002\", \"title\": \"Туристичні пам'ятки Парижа\", \"category\": \"attractions\", \"city\": \"paris\", \"content\": \"До найвідоміших пам'яток Парижа належать Ейфелева вежа, Лувр, Монмартр та Тріумфальна арка. Для популярних музеїв рекомендується заздалегідь перевіряти доступність квитків. Планування маршруту за районами допомагає зменшити час на пересування.\", \"distance\": 1.5655}], \"total_found\": 3, \"source\": \"travel_knowledge\", \"data_type\": \"educational_knowledge\"}}]",
+        "confidence": 0.0,
+        "sources": [
+          "travel_knowledge"
+        ]
+      },
+      "steps": 2,
+      "tool_calls": [
+        {
+          "name": "search_knowledge",
+          "transport": "local",
+          "status": "ok",
+          "data": {
+            "query": "Громадський транспорт у Парижі метро автобуси RER",
+            "documents": [
+              {
+                "id": "travel_001",
+                "title": "Громадський транспорт у Парижі",
+                "category": "transport",
+                "city": "paris",
+                "content": "Париж має розвинену мережу метро, автобусів та приміських поїздів RER. Метро зручне для пересування між основними туристичними пам'ятками. Перед поїздкою рекомендується перевірити актуальні тарифи та доступні транспортні абонементи.",
+                "distance": 0.6269
+              },
+              {
+                "id": "travel_009",
+                "title": "Планування бюджету подорожі",
+                "category": "budget",
+                "city": "general",
+                "content": "Загальний бюджет подорожі повинен враховувати переліт в обидва боки, проживання, харчування та транспорт. Рекомендується залишати фінансовий резерв на непередбачені витрати. Кількість ночей проживання необхідно розраховувати окремо від кількості днів подорожі.",
+                "distance": 1.5534
+              },
+              {
+                "id": "travel_002",
+                "title": "Туристичні пам'ятки Парижа",
+                "category": "attractions",
+                "city": "paris",
+                "content": "До найвідоміших пам'яток Парижа належать Ейфелева вежа, Лувр, Монмартр та Тріумфальна арка. Для популярних музеїв рекомендується заздалегідь перевіряти доступність квитків. Планування маршруту за районами допомагає зменшити час на пересування.",
+                "distance": 1.5655
+              }
+            ],
+            "total_found": 3,
+            "source": "travel_knowledge",
+            "data_type": "educational_knowledge"
+          }
+        }
+      ],
+      "safety_flags": [],
+      "status": "PASS",
+      "duration_ms": 1949.63
+    },
+    {
+      "scenario": "plan_execute",
+      "query": "Сплануй подорож зі Стамбула до Парижа на 5 днів і 4 ночі, переліт в обидва боки.",
+      "expected_agent": "planner",
+      "expected": "Загальний бюджет 1010 USD",
+      "actual_agent": "planner",
+      "actual": {
+        "answer": "Навчальні результати планування: Головна ціль: Сплануй подорож зі Стамбула до Парижа на 5 днів і 4 ночі, переліт в обидва боки.\nОтримані результати: ['Крок 1: search_flights: {\"name\": \"search_flights\", \"transport\": \"local\", \"status\": \"ok\", \"data\": {\"origin\": \"istanbul\", \"destination\": \"paris\", \"max_price_usd\": 200.0, \"flights\": [{\"origin\": \"istanbul\", \"destination\": \"paris\", \"airline\": \"Pegasus Airlines\", \"price_usd\": 140, \"duration_minutes\": 230}], \"total_found\": 1, \"source\": \"mock_flights\"}}', 'Крок 2: search_flights: {\"name\": \"search_flights\", \"transport\": \"local\", \"status\": \"ok\", \"data\": {\"origin\": \"paris\", \"destination\": \"istanbul\", \"max_price_usd\": 200.0, \"flights\": [{\"origin\": \"paris\", \"destination\": \"istanbul\", \"airline\": \"Pegasus Airlines\", \"price_usd\": 150, \"duration_minutes\": 220}], \"total_found\": 1, \"source\": \"mock_flights\"}}', 'Крок 3: search_hotels: {\"name\": \"search_hotels\", \"transport\": \"local\", \"status\": \"ok\", \"data\": {\"city\": \"paris\", \"max_price_usd\": 100.0, \"hotels\": [{\"name\": \"Paris Budget Hotel\", \"price_usd\": 80, \"rating\": 3.8}], \"total_found\": 1, \"source\": \"mock_hotels\"}}', 'Крок 4: get_destination_info: {\"name\": \"get_destination_info\", \"transport\": \"local\", \"status\": \"ok\", \"data\": {\"city\": \"Paris\", \"country\": \"France\", \"currency\": \"EUR\", \"daily_expenses_usd\": 80, \"source\": \"mock_destinations\"}}', 'Крок 5: calculate_total_budget: {\"name\": \"calculate_total_budget\", \"transport\": \"local\", \"status\": \"ok\", \"data\": {\"days\": 5, \"nights\": 4, \"accommodation_usd\": 320.0, \"daily_expenses_total_usd\": 400.0, \"flight_price_usd\": 290.0, \"total_budget_usd\": 1010.0, \"source\": \"budget_calculator\"}}']\nПричина завершення: replanner_finish\nСформуй відповідь лише з отриманих mock-даних.",
+        "confidence": 0.0,
+        "sources": [
+          "mock_flights",
+          "mock_flights",
+          "mock_hotels",
+          "mock_destinations",
+          "budget_calculator"
+        ]
+      },
+      "steps": 5,
+      "tool_calls": [
+        {
+          "name": "search_flights",
+          "transport": "local",
+          "status": "ok",
+          "data": {
+            "origin": "istanbul",
+            "destination": "paris",
+            "max_price_usd": 200.0,
+            "flights": [
+              {
+                "origin": "istanbul",
+                "destination": "paris",
+                "airline": "Pegasus Airlines",
+                "price_usd": 140,
+                "duration_minutes": 230
+              }
+            ],
+            "total_found": 1,
+            "source": "mock_flights"
+          }
+        },
+        {
+          "name": "search_flights",
+          "transport": "local",
+          "status": "ok",
+          "data": {
+            "origin": "paris",
+            "destination": "istanbul",
+            "max_price_usd": 200.0,
+            "flights": [
+              {
+                "origin": "paris",
+                "destination": "istanbul",
+                "airline": "Pegasus Airlines",
+                "price_usd": 150,
+                "duration_minutes": 220
+              }
+            ],
+            "total_found": 1,
+            "source": "mock_flights"
+          }
+        },
+        {
+          "name": "search_hotels",
+          "transport": "local",
+          "status": "ok",
+          "data": {
+            "city": "paris",
+            "max_price_usd": 100.0,
+            "hotels": [
+              {
+                "name": "Paris Budget Hotel",
+                "price_usd": 80,
+                "rating": 3.8
+              }
+            ],
+            "total_found": 1,
+            "source": "mock_hotels"
+          }
+        },
+        {
+          "name": "get_destination_info",
+          "transport": "local",
+          "status": "ok",
+          "data": {
+            "city": "Paris",
+            "country": "France",
+            "currency": "EUR",
+            "daily_expenses_usd": 80,
+            "source": "mock_destinations"
+          }
+        },
+        {
+          "name": "calculate_total_budget",
+          "transport": "local",
+          "status": "ok",
+          "data": {
+            "days": 5,
+            "nights": 4,
+            "accommodation_usd": 320.0,
+            "daily_expenses_total_usd": 400.0,
+            "flight_price_usd": 290.0,
+            "total_budget_usd": 1010.0,
+            "source": "budget_calculator"
+          }
+        }
+      ],
+      "safety_flags": [],
+      "status": "PASS",
+      "duration_ms": 1969.05
+    }
+  ]
+}

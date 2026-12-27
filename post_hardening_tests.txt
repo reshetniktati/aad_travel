@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/scratch/c245db327d1c/hw3_mas_production/../.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'json-report': '1.5.0', 'anyio': '4.16.0', 'metadata': '3.1.1', 'asyncio': '1.5.0', 'huggingface_hub': '2.8.0', 'langsmith': '0.18.3'}}
+rootdir: /workspace/scratch/c245db327d1c/hw3_mas_production
+configfile: pytest.ini
+plugins: json-report-1.5.0, anyio-4.16.0, metadata-3.1.1, asyncio-1.5.0, huggingface_hub-2.8.0, langsmith-0.18.3
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+test_mcp_server.py::test_mcp_tools_discovery PASSED                      [ 10%]
+test_mcp_server.py::test_mcp_destination PASSED                          [ 20%]
+test_mcp_server.py::test_mcp_hotels PASSED                               [ 30%]
+test_mcp_server.py::test_mcp_invalid_route_and_price PASSED              [ 40%]
+test_mcp_server.py::test_mcp_flights PASSED                              [ 50%]
+test_mcp_server.py::test_mcp_budget PASSED                               [ 60%]
+test_mcp_server.py::test_mcp_resources PASSED                            [ 70%]
+test_mcp_server.py::test_mcp_prompts PASSED                              [ 80%]
+test_mcp_server.py::test_mcp_booking_requires_signed_approval PASSED     [ 90%]
+tests/test_mas.py::test_rag PASSED                                       [100%]
+
+============================= 10 passed in 20.73s ==============================

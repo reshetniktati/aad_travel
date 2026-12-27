@@ -1,0 +1,43 @@
+{
+  "nodes_total": 197,
+  "sessions": 21,
+  "per_agent": {
+    "supervisor": {
+      "nodes": 63,
+      "tool_calls": 0,
+      "tool_duration_ms": 0.0,
+      "blocked": 0,
+      "errors": 0
+    },
+    "booking": {
+      "nodes": 72,
+      "tool_calls": 10,
+      "tool_duration_ms": 16060.880000000001,
+      "blocked": 0,
+      "errors": 0
+    },
+    "budget": {
+      "nodes": 12,
+      "tool_calls": 2,
+      "tool_duration_ms": 2504.01,
+      "blocked": 0,
+      "errors": 0
+    },
+    "researcher": {
+      "nodes": 16,
+      "tool_calls": 2,
+      "tool_duration_ms": 2543.44,
+      "blocked": 0,
+      "errors": 0
+    },
+    "planner": {
+      "nodes": 34,
+      "tool_calls": 10,
+      "tool_duration_ms": 32.13,
+      "blocked": 0,
+      "errors": 0
+    }
+  },
+  "note": "Node durations overlap for nested graphs; tool duration is not end-to-end latency.",
+  "langsmith_trace_url": "https://aws.smith.langchain.com/o/02c49612-02b6-4a83-ab68-8e6525e76c7e/projects/p/98ff881d-921a-4841-8546-26d1e4e4bbc9/trace/01a2b7d0-b608-7e97-9e33-03fca0295d27/run/01a2b7d0-b608-7e97-9e33-03fca0295d27?start_time=2026-12-27T14%3A03%3A58.344094%2B00%3A00"
+}

@@ -1,0 +1,510 @@
+OFFLINE: scripted LLM; реальні SQLite/MCP. Кожна команда — окремий процес.
+[12/27/26 13:51:51] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+  "current_agent": "booking",
+  "plan": [],
+  "current_step": 0,
+  "results": [],
+  "step_count": 1,
+  "max_steps": 10,
+  "completed": false,
+  "response": {},
+  "pending_tool_call": {
+    "name": "book_hotel",
+    "args": {
+      "city": "rome",
+      "hotel_name": "Rome Inn",
+      "nights": 3
+    }
+  },
+  "booking_completed": false,
+  "approved_booking_args": null,
+  "stop_reason": null,
+  "safety_flags": [],
+  "interrupts": [
+    {
+      "type": "human_approval",
+      "message": "Підтвердіть навчальну симуляцію бронювання",
+      "tool": "book_hotel",
+      "args": {
+        "city": "rome",
+        "hotel_name": "Rome Inn",
+        "nights": 3
+      },
+      "allowed_actions": [
+        "approve",
+        "reject",
+        "edit"
+      ]
+    }
+  ]
+}
+[12/27/26 13:51:56] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "state": {
+    "messages": [
+      {
+        "content": "Забронюй Rome Inn у Римі на 3 ночі.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "lc_b57678d4-0b92-40bc-acd2-2ff36b6ca2e8"
+      }
+    ],
+    "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+    "current_agent": "booking",
+    "plan": [],
+    "current_step": 0,
+    "results": [],
+    "step_count": 1,
+    "max_steps": 10,
+    "trajectory": [
+      {
+        "step_number": 1,
+        "node_name": "input_guardrail",
+        "agent_name": "supervisor",
+        "thread_id": "demo-approve",
+        "input": {
+          "messages": [
+            {
+              "content": "Забронюй Rome Inn у Римі на 3 ночі.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "lc_b57678d4-0b92-40bc-acd2-2ff36b6ca2e8"
+            }
+          ],
+          "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+          "current_agent": "supervisor",
+          "plan": [],
+          "current_step": 0,
+          "results": [],
+          "step_count": 0,
+          "max_steps": 10,
+          "completed": false,
+          "response": {},
+          "pending_tool_call": null,
+          "booking_completed": false,
+          "approved_booking_args": null,
+          "stop_reason": null,
+          "safety_flags": []
+        },
+        "output": {
+          "completed": false
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-27T11:51:52.413444+00:00",
+        "duration_ms": 0.02
+      },
+      {
+        "step_number": 2,
+        "node_name": "supervisor",
+        "agent_name": "supervisor",
+        "thread_id": "demo-approve",
+        "input": {
+          "messages": [
+            {
+              "content": "Забронюй Rome Inn у Римі на 3 ночі.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "lc_b57678d4-0b92-40bc-acd2-2ff36b6ca2e8"
+            }
+          ],
+          "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+          "current_agent": "supervisor",
+          "plan": [],
+          "current_step": 0,
+          "results": [],
+          "step_count": 0,
+          "max_steps": 10,
+          "completed": false,
+          "response": {},
+          "pending_tool_call": null,
+          "booking_completed": false,
+          "approved_booking_args": null,
+          "stop_reason": null,
+          "safety_flags": []
+        },
+        "output": {
+          "current_agent": "booking"
+        },
+        "tool_calls": [],
+        "timestamp": "2026-12-27T11:51:52.414744+00:00",
+        "duration_ms": 0.11
+      },
+      {
+        "step_number": 3,
+        "node_name": "agent",
+        "agent_name": "booking",
+        "thread_id": "demo-approve",
+        "input": {
+          "messages": [
+            {
+              "content": "Забронюй Rome Inn у Римі на 3 ночі.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "lc_57d9c1eb-ec80-43b0-bc21-b1badb591fd1"
+            }
+          ],
+          "step_count": 0,
+          "max_steps": 10,
+          "last_tool_signature": null,
+          "repeated_tool_calls": 0,
+          "response": null,
+          "stop_reason": null,
+          "safety_flags": [],
+          "results": [],
+          "pending_tool_call": null,
+          "current_agent": "booking"
+        },
+        "output": {
+          "messages": [
+            {
+              "content": "",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_b3e25c33-5363-4a93-a179-83d8a9557371",
+              "tool_calls": [
+                {
+                  "name": "book_hotel",
+                  "args": {
+                    "city": "rome",
+                    "hotel_name": "Rome Inn",
+                    "nights": 3
+                  },
+                  "id": "cc264d01-e98f-4dc7-941f-ef519611973f",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            }
+          ],
+          "step_count": 1,
+          "last_tool_signature": "{\"args\": {\"city\": \"rome\", \"hotel_name\": \"Rome Inn\", \"nights\": 3}, \"name\": \"book_hotel\"}",
+          "repeated_tool_calls": 1
+        },
+        "tool_calls": [
+          {
+            "name": "book_hotel",
+            "args": {
+              "city": "rome",
+              "hotel_name": "Rome Inn",
+              "nights": 3
+            },
+            "id": "cc264d01-e98f-4dc7-941f-ef519611973f",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-27T11:51:52.547224+00:00",
+        "duration_ms": 0.3
+      },
+      {
+        "step_number": 4,
+        "node_name": "tools",
+        "agent_name": "booking",
+        "thread_id": "demo-approve",
+        "input": {
+          "messages": [
+            {
+              "content": "Забронюй Rome Inn у Римі на 3 ночі.",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": "lc_57d9c1eb-ec80-43b0-bc21-b1badb591fd1"
+            },
+            {
+              "content": "",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "ai",
+              "name": null,
+              "id": "lc_b3e25c33-5363-4a93-a179-83d8a9557371",
+              "tool_calls": [
+                {
+                  "name": "book_hotel",
+                  "args": {
+                    "city": "rome",
+                    "hotel_name": "Rome Inn",
+                    "nights": 3
+                  },
+                  "id": "cc264d01-e98f-4dc7-941f-ef519611973f",
+                  "type": "tool_call"
+                }
+              ],
+              "invalid_tool_calls": [],
+              "usage_metadata": null
+            }
+          ],
+          "step_count": 1,
+          "max_steps": 10,
+          "last_tool_signature": "{\"args\": {\"city\": \"rome\", \"hotel_name\": \"Rome Inn\", \"nights\": 3}, \"name\": \"book_hotel\"}",
+          "repeated_tool_calls": 1,
+          "response": null,
+          "stop_reason": null,
+          "safety_flags": [],
+          "results": [],
+          "pending_tool_call": null,
+          "current_agent": "booking"
+        },
+        "output": {
+          "pending_tool_call": {
+            "name": "book_hotel",
+            "args": {
+              "city": "rome",
+              "hotel_name": "Rome Inn",
+              "nights": 3
+            }
+          }
+        },
+        "tool_calls": [
+          {
+            "name": "book_hotel",
+            "args": {
+              "city": "rome",
+              "hotel_name": "Rome Inn",
+              "nights": 3
+            },
+            "id": "cc264d01-e98f-4dc7-941f-ef519611973f",
+            "type": "tool_call"
+          }
+        ],
+        "timestamp": "2026-12-27T11:51:52.550031+00:00",
+        "duration_ms": 0.08
+      }
+    ],
+    "completed": false,
+    "response": {},
+    "pending_tool_call": {
+      "name": "book_hotel",
+      "args": {
+        "city": "rome",
+        "hotel_name": "Rome Inn",
+        "nights": 3
+      }
+    },
+    "booking_completed": false,
+    "approved_booking_args": null,
+    "stop_reason": null,
+    "safety_flags": []
+  },
+  "next": [
+    "human_approval"
+  ]
+}
+[12/27/26 13:52:00] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+[12/27/26 13:52:02] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+  "current_agent": "booking",
+  "plan": [],
+  "current_step": 0,
+  "results": [
+    {
+      "name": "book_hotel",
+      "transport": "mcp",
+      "status": "ok",
+      "data": {
+        "booking_id": "aecd23fa-029d-4948-abff-6c4c5e0393c0",
+        "status": "confirmed",
+        "city": "rome",
+        "hotel_name": "Rome Inn",
+        "nights": 3,
+        "price_per_night_usd": 70,
+        "total_price_usd": 210,
+        "source": "mock_booking",
+        "simulated": true
+      }
+    }
+  ],
+  "step_count": 1,
+  "max_steps": 10,
+  "completed": true,
+  "response": {
+    "answer": "Симуляція бронювання підтверджена: Rome Inn, 3 ночей, 210 USD. Реальних платежів немає.",
+    "confidence": 1.0,
+    "sources": [
+      "mock_booking"
+    ]
+  },
+  "pending_tool_call": null,
+  "booking_completed": true,
+  "approved_booking_args": {
+    "city": "rome",
+    "hotel_name": "Rome Inn",
+    "nights": 3
+  },
+  "stop_reason": null,
+  "safety_flags": []
+}
+[12/27/26 13:52:07] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+  "current_agent": "booking",
+  "plan": [],
+  "current_step": 0,
+  "results": [],
+  "step_count": 1,
+  "max_steps": 10,
+  "completed": false,
+  "response": {},
+  "pending_tool_call": {
+    "name": "book_hotel",
+    "args": {
+      "city": "rome",
+      "hotel_name": "Rome Inn",
+      "nights": 3
+    }
+  },
+  "booking_completed": false,
+  "approved_booking_args": null,
+  "stop_reason": null,
+  "safety_flags": [],
+  "interrupts": [
+    {
+      "type": "human_approval",
+      "message": "Підтвердіть навчальну симуляцію бронювання",
+      "tool": "book_hotel",
+      "args": {
+        "city": "rome",
+        "hotel_name": "Rome Inn",
+        "nights": 3
+      },
+      "allowed_actions": [
+        "approve",
+        "reject",
+        "edit"
+      ]
+    }
+  ]
+}
+[12/27/26 13:52:11] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+  "current_agent": "booking",
+  "plan": [],
+  "current_step": 0,
+  "results": [],
+  "step_count": 1,
+  "max_steps": 10,
+  "completed": true,
+  "response": {
+    "answer": "Бронювання не виконано: human_rejected.",
+    "confidence": 0.0,
+    "sources": []
+  },
+  "pending_tool_call": null,
+  "booking_completed": false,
+  "approved_booking_args": null,
+  "stop_reason": "human_rejected",
+  "safety_flags": []
+}
+[12/27/26 13:52:15] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+  "current_agent": "booking",
+  "plan": [],
+  "current_step": 0,
+  "results": [],
+  "step_count": 1,
+  "max_steps": 10,
+  "completed": false,
+  "response": {},
+  "pending_tool_call": {
+    "name": "book_hotel",
+    "args": {
+      "city": "rome",
+      "hotel_name": "Rome Inn",
+      "nights": 3
+    }
+  },
+  "booking_completed": false,
+  "approved_booking_args": null,
+  "stop_reason": null,
+  "safety_flags": [],
+  "interrupts": [
+    {
+      "type": "human_approval",
+      "message": "Підтвердіть навчальну симуляцію бронювання",
+      "tool": "book_hotel",
+      "args": {
+        "city": "rome",
+        "hotel_name": "Rome Inn",
+        "nights": 3
+      },
+      "allowed_actions": [
+        "approve",
+        "reject",
+        "edit"
+      ]
+    }
+  ]
+}
+[12/27/26 13:52:19] INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+[12/27/26 13:52:21] INFO     Processing request of type            server.py:733
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:733
+                             ListToolsRequest                                   
+{
+  "query": "Забронюй Rome Inn у Римі на 3 ночі.",
+  "current_agent": "booking",
+  "plan": [],
+  "current_step": 0,
+  "results": [
+    {
+      "name": "book_hotel",
+      "transport": "mcp",
+      "status": "ok",
+      "data": {
+        "booking_id": "913ac9c2-a7a2-45ce-a7e3-b7f2fac406c5",
+        "status": "confirmed",
+        "city": "rome",
+        "hotel_name": "Rome Inn",
+        "nights": 5,
+        "price_per_night_usd": 70,
+        "total_price_usd": 350,
+        "source": "mock_booking",
+        "simulated": true
+      }
+    }
+  ],
+  "step_count": 1,
+  "max_steps": 10,
+  "completed": true,
+  "response": {
+    "answer": "Симуляція бронювання підтверджена: Rome Inn, 5 ночей, 350 USD. Реальних платежів немає.",
+    "confidence": 1.0,
+    "sources": [
+      "mock_booking"
+    ]
+  },
+  "pending_tool_call": null,
+  "booking_completed": true,
+  "approved_booking_args": {
+    "city": "rome",
+    "hotel_name": "Rome Inn",
+    "nights": 5
+  },
+  "stop_reason": null,
+  "safety_flags": []
+}
